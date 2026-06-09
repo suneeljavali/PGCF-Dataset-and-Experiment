@@ -1,0 +1,17 @@
+eval:
+  num_folds: 5
+  iou_threshold: 0.5
+  confidence_blend_alpha: 0.05   # gate_score = 0.05*S_final + 0.95*raw_conf
+  gate_threshold: 0.28
+  device: "cuda"
+  seed: 42
+
+# Expected results (Table 3 from paper)
+expected_results:
+  pgcf:
+    SVA:   0.9049
+    SFPRR: 0.9967
+    ECE:   0.0283
+    Brier: 0.0150
+    FPS:   62.9
+    mAP_0_5: 0.9747

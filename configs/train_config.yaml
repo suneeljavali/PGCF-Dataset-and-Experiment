@@ -1,0 +1,40 @@
+model:
+  num_parts: 6                 # head, torso, upper_arm×2, lower_arm×2, upper_leg×2, lower_leg×2
+  part_names: ["head", "torso", "upper_arm", "lower_arm", "upper_leg", "lower_leg"]
+  d_embed: 256                 # GTC node embedding dimension
+  reduction_ratio: 16          # channel attention reduction ratio
+  num_heads: 4                 # GTC multi-head attention
+  beta1: 0.5                   # KCL fusion weight (learnable at init)
+  beta2: 0.5                   # GTC fusion weight (learnable at init)
+  num_classes: 2               # human / non-human
+  backbone: "resnet50"
+
+training:
+  num_epochs: 50
+  batch_size: 8
+  lr: 0.0001
+  weight_decay: 0.0001
+  lambda_det: 1.0
+  lambda_kcl: 0.5
+  lambda_gtc: 0.5
+  lambda_ev: 0.3
+  device: "cuda"
+  num_workers: 4
+  save_every: 5
+  log_every: 50
+  num_folds: 5
+
+data:
+  cmsvd_root: "data/cmsvd"
+  kaist_root: "data/kaist"
+  llvip_root: "data/llvip"
+  input_size: 512
+
+eval:
+  # Paired comparison config (Table 8 in paper)
+  llvip_eval_size: 200
+  llvip_gt_instances: 575
+  confidence_blend_alpha: 0.05
+  gate_threshold: 0.28
+  iou_threshold: 0.5
+  seed: 42
